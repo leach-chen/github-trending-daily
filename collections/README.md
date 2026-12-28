@@ -39,6 +39,7 @@
 | 名称 | 链接 | Stars | 功能说明 | 个人备注 |
 | --- | --- | --- | --- | --- |
 | d2l-zh <!-- github-repo-id:101138315 --> | [d2l-ai/d2l-zh](https://github.com/d2l-ai/d2l-zh) | [![Stars](https://img.shields.io/github/stars/d2l-ai/d2l-zh)](https://github.com/d2l-ai/d2l-zh/stargazers) | 《动手学深度学习》：面向中文读者、能运行、可讨论。中英文版被70多个国家的500多所大学用于教学。 | — |
+| awesome-DeepLearning <!-- github-repo-id:227347371 --> | [PaddlePaddle/awesome-DeepLearning](https://github.com/PaddlePaddle/awesome-DeepLearning) | [![Stars](https://img.shields.io/github/stars/PaddlePaddle/awesome-DeepLearning)](https://github.com/PaddlePaddle/awesome-DeepLearning/stargazers) | 深度学习入门课、资深课、特色课、学术案例、产业实践案例、深度学习知识百科及面试题库The course, case and knowledge of Deep Learning and AI | — |
 
 <!-- COLLECTION:learning:END -->
 
