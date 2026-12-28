@@ -90,10 +90,15 @@ def parse_trending(content, period="daily", limit=25):
     return repos[:limit]
 
 
+def stars_badge(repo):
+    badge_url = "https://img.shields.io/github/stars/" + quote(repo["name"], safe="/") + "?style=flat"
+    return f"[![Stars]({badge_url})]({repo['url']}/stargazers)"
+
+
 def table(repos, period):
-    lines = [f"| 排名 | 仓库 | 简介 | 主要语言 | 累计 Stars | {PERIODS[period][1]}新增 Stars |", "| --- | --- | --- | --- | --- | --- |"]
+    lines = [f"| 排名 | 仓库 | 简介 | 主要语言 | 累计 Stars（抓取时） | {PERIODS[period][1]}新增 Stars | 动态 Stars |", "| --- | --- | --- | --- | --- | --- | --- |"]
     for repo in repos:
-        lines.append(f"| {repo['rank']} | [{markdown(repo['name'])}]({repo['url']}) | {markdown(repo['description'])} | {markdown(repo['language'])} | {markdown(repo['total_stars'])} | {markdown(repo['period_stars'])} |")
+        lines.append(f"| {repo['rank']} | [{markdown(repo['name'])}]({repo['url']}) | {markdown(repo['description'])} | {markdown(repo['language'])} | {markdown(repo['total_stars'])} | {markdown(repo['period_stars'])} | {stars_badge(repo)} |")
     return "\n".join(lines)
 
 
@@ -105,11 +110,12 @@ def build_outputs(files, repos, period, language, limit, home_limit, now):
     title = "GitHub Trending " + PERIODS[period][0]
     scope = language or "全部编程语言"
     notice = "新增 Stars 来自 Trending 页面展示，并非本脚本计算的精确 24 小时增量；累计及新增数值按页面原样展示。"
+    display_notice = "累计 Stars 和本期新增 Stars 是上方抓取时间的快照。动态 Stars 是独立的 shields.io 徽章，会随服务缓存更新，可能受 GitHub 图片代理及浏览器缓存延迟影响，不保证实时；徽章加载慢或不可用时仍可查看抓取值。"
     update = f"更新时间：{timestamp} · 语言：{scope} · 实际 {len(repos)} 个仓库"
-    home = f"\n\n### 最新热门 · {PERIODS[period][0]}\n\n{update}\n\n{table(repos[:home_limit], period)}\n\n{notice}\n\n"
+    home = f"\n\n### 最新热门 · {PERIODS[period][0]}\n\n{update}\n\n{table(repos[:home_limit], period)}\n\n{notice}\n\n{display_notice}\n\n"
     start, end = readme.index(START) + len(START), readme.index(END)
-    full = f"# {title}\n\n{update}\n\n[返回首页](../README.md) · [历史记录](history/) · [结构化数据](data/latest.json) · [官方来源]({source_url(period, language)})\n\n{table(repos, period)}\n\n{notice}\n"
-    history = f"# {date} · {title}\n\n{update}\n\n[返回首页](../../README.md) · [完整榜单](../README.md) · [全部历史](./) · [官方来源]({source_url(period, language)})\n\n{table(repos, period)}\n\n{notice}\n"
+    full = f"# {title}\n\n{update}\n\n[返回首页](../README.md) · [历史记录](history/) · [结构化数据](data/latest.json) · [官方来源]({source_url(period, language)})\n\n{table(repos, period)}\n\n{notice}\n\n{display_notice}\n"
+    history = f"# {date} · {title}\n\n{update}\n\n[返回首页](../../README.md) · [完整榜单](../README.md) · [全部历史](./) · [官方来源]({source_url(period, language)})\n\n{table(repos, period)}\n\n{notice}\n\n{display_notice}\n"
     data = {"schema_version": 1, "updated_at": now.isoformat().replace("+00:00", "Z"), "date": date, "timezone": "UTC", "period": period, "language": language or None, "limit": limit, "home_limit": home_limit, "source": source_url(period, language), "stars_note": notice, "repositories": repos}
     return {"README.md": (readme[:start] + home + readme[end:]).encode(), "trending/README.md": full.encode(), f"trending/history/{date}.md": history.encode(), "trending/data/latest.json": (json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode()}
 

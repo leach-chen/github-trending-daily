@@ -53,6 +53,13 @@ https://github.com/leach-chen/github-trending-daily/issues/new?template=collect-
 
 抓取的是 `https://github.com/trending?since=daily`，不是按累计 Stars 排序的搜索结果。保留官方页面的顺序，去重后重新编号；不足配置数量时展示实际数量。简介不翻译，可选字段缺失显示 `—`。JSON 中缺失字段为 `null`，Stars 是官方显示的字符串（可能包含千位逗号或缩写），不是精确的 API 计数。仓库链接、名称、非空结果和已出现的数值格式属于关键校验；校验失败不会覆盖旧榜单。
 
+首页、完整榜单和历史页都保留两类 Stars 显示，互不替代：
+
+- **累计 Stars（抓取时）与本期新增 Stars**：抓取 Trending 页面时保存的数字，徽章加载慢时也能直接查看；排名及这些数字随工作流成功抓取更新。
+- **动态 Stars**：独立一列的 shields.io 徽章，打开历史页也会展示服务当前可提供的计数。徽章不需要工作流刷新，但受 shields.io、GitHub 图片代理和浏览器缓存影响，并非秒级实时；可能显示 `k` 等缩写，也可能暂时加载失败。
+
+历史页的动态徽章会变化，但该页的排名、累计 Stars 抓取值、本期新增 Stars 以及抓取时间保持历史记录。`latest.json` 继续保存抓取到的字符串，不读取徽章计数，也不使用动态徽章重新计算增量或排名。徽章生成只写入图片链接，不增加 GitHub Token 或定时任务。
+
 ## 5. 通过表单收藏
 
 1. 使用拥有本仓库 **Write、Maintain 或 Admin** 权限的账号，点击首页 **添加收藏**，或者 **Issues → New issue → 收藏仓库**。
@@ -180,7 +187,7 @@ CATEGORIES = {
 
 语言会改变真实请求路径，例如 `https://github.com/trending/python?since=weekly`，不会只在本地过滤语言。周期和语言的修改不会自动触发更新，提交后手动运行一次即可。
 
-所有日期、更新时间使用 UTC。每个 UTC 日期只有一个 `trending/history/YYYY-MM-DD.md`：同日重跑、切换周期或切换语言都会覆盖当天快照，快照内注明配置；此前版本通过该文件的 Git History 查看。不同日期的快照保留。`latest.json` 记录周期、语言、数量、来源和更新时间。
+所有日期、更新时间使用 UTC。每个 UTC 日期只有一个 `trending/history/YYYY-MM-DD.md`：同日重跑、切换周期或切换语言都会覆盖当天快照，快照内注明配置；此前版本通过该文件的 Git History 查看。不同日期的快照文件保留；其中静态抓取值不变，独立的动态 Stars 徽章可随外部服务缓存更新。`latest.json` 记录周期、语言、数量、来源和更新时间。
 
 修改 `schedule.cron` 调整时间，默认 `'17 1 * * *'` 为每天 **UTC 01:17，即北京时间 09:17**。GitHub 定时任务可能排队、延迟，负载高时还可能丢弃调度，不保证准点。定时工作流只从默认分支运行；公开仓库长期无活动（GitHub 当前规则通常为 60 天）可能被停用，在 Actions 页面重新启用。修改 cron 后注意夏令时地区与 UTC 的换算，北京时间无夏令时。
 

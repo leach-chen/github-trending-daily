@@ -194,6 +194,32 @@ class TrendingTests(IsolatedTest):
         self.assertNotIn("owner/two", home)
         self.assertEqual(json.loads(outputs["trending/data/latest.json"])["date"], "2026-01-02")
 
+    def test_dynamic_stars_separate_from_snapshots_in_all_views(self):
+        outputs = self.builder({"README.md": self.readme})
+        badge = "[![Stars](https://img.shields.io/github/stars/owner/one?style=flat)](https://github.com/owner/one/stargazers)"
+        for path in ("README.md", "trending/README.md", "trending/history/2026-01-02.md"):
+            with self.subTest(path=path):
+                text = outputs[path].decode()
+                self.assertIn("| 累计 Stars（抓取时） | 今日新增 Stars | 动态 Stars |", text)
+                self.assertIn("| 1,234 | 23 | " + badge + " |", text)
+                self.assertIn("不保证实时", text)
+                self.assertIn("徽章加载慢或不可用", text)
+        data = json.loads(outputs["trending/data/latest.json"])
+        self.assertEqual(data["updated_at"], "2026-01-02T03:04:05Z")
+        self.assertEqual(data["repositories"][0]["total_stars"], "1,234")
+        self.assertEqual(data["repositories"][0]["period_stars"], "23")
+        self.assertNotIn("img.shields.io", outputs["trending/data/latest.json"].decode())
+
+    def test_badge_does_not_require_network_or_snapshot_count(self):
+        repos = trending.parse_trending(html_row(optional=False))
+        with patch.object(trending, "request", side_effect=AssertionError("Rendering must not fetch badges")):
+            text = trending.table(repos, "daily")
+        self.assertIn("| — | — | [![Stars]", text)
+        self.assertIn("https://img.shields.io/github/stars/owner/one?style=flat", text)
+        # The original six fields stay intact; the badge adds one seventh cell.
+        self.assertEqual(len(text.splitlines()[0].split("|")) - 2, 7)
+        self.assertIsNone(repos[0]["total_stars"])
+
     def test_marker_errors_write_nothing(self):
         cases = [None, b"no markers", (trending.START * 2 + trending.END).encode(), (trending.END + trending.START).encode(), (trending.START + trending.END * 2).encode()]
         for content in cases:
