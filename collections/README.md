@@ -27,6 +27,7 @@
 | --- | --- | --- | --- | --- |
 | ultralytics <!-- github-repo-id:535360445 --> | [ultralytics/ultralytics](https://github.com/ultralytics/ultralytics) | [![Stars](https://img.shields.io/github/stars/ultralytics/ultralytics)](https://github.com/ultralytics/ultralytics/stargazers) | Ultralytics YOLO27, YOLO26, YOLO11, YOLOv8 — object detection, instance segmentation, semantic segmentation, image classification, pose estimation, object tracking | — |
 | ncnn <!-- github-repo-id:95879426 --> | [Tencent/ncnn](https://github.com/Tencent/ncnn) | [![Stars](https://img.shields.io/github/stars/Tencent/ncnn)](https://github.com/Tencent/ncnn/stargazers) | ncnn is a high-performance neural network inference framework optimized for the mobile platform | — |
+| mediapipe <!-- github-repo-id:191820100 --> | [google-ai-edge/mediapipe](https://github.com/google-ai-edge/mediapipe) | [![Stars](https://img.shields.io/github/stars/google-ai-edge/mediapipe)](https://github.com/google-ai-edge/mediapipe/stargazers) | Cross-platform, customizable ML solutions for live and streaming media. | — |
 
 <!-- COLLECTION:deep-learning:END -->
 
