@@ -94,6 +94,7 @@ VPN、代理客户端、网络连接与诊断工具。
 
 | 名称 | 链接 | Stars | 功能说明 | 个人备注 |
 | --- | --- | --- | --- | --- |
+| UVCCamera <!-- github-repo-id:19403028 --> | [saki4510t/UVCCamera](https://github.com/saki4510t/UVCCamera) | [![Stars](https://img.shields.io/github/stars/saki4510t/UVCCamera)](https://github.com/saki4510t/UVCCamera/stargazers) | library and sample to access to UVC web camera on non-rooted Android device | — |
 
 <!-- COLLECTION:other:END -->
 

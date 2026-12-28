@@ -91,7 +91,7 @@ def parse_trending(content, period="daily", limit=25):
 
 
 def stars_badge(repo):
-    badge_url = "https://img.shields.io/github/stars/" + quote(repo["name"], safe="/") + "?style=flat"
+    badge_url = "https://img.shields.io/github/stars/" + quote(repo["name"], safe="/")
     return f"[![Stars]({badge_url})]({repo['url']}/stargazers)"
 
 

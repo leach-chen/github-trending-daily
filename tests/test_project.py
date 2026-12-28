@@ -196,7 +196,7 @@ class TrendingTests(IsolatedTest):
 
     def test_dynamic_stars_separate_from_snapshots_in_all_views(self):
         outputs = self.builder({"README.md": self.readme})
-        badge = "[![Stars](https://img.shields.io/github/stars/owner/one?style=flat)](https://github.com/owner/one/stargazers)"
+        badge = "[![Stars](https://img.shields.io/github/stars/owner/one)](https://github.com/owner/one/stargazers)"
         for path in ("README.md", "trending/README.md", "trending/history/2026-01-02.md"):
             with self.subTest(path=path):
                 text = outputs[path].decode()
@@ -215,7 +215,7 @@ class TrendingTests(IsolatedTest):
         with patch.object(trending, "request", side_effect=AssertionError("Rendering must not fetch badges")):
             text = trending.table(repos, "daily")
         self.assertIn("| — | — | [![Stars]", text)
-        self.assertIn("https://img.shields.io/github/stars/owner/one?style=flat", text)
+        self.assertIn("https://img.shields.io/github/stars/owner/one)", text)
         # The original six fields stay intact; the badge adds one seventh cell.
         self.assertEqual(len(text.splitlines()[0].split("|")) - 2, 7)
         self.assertIsNone(repos[0]["total_stars"])
@@ -302,6 +302,34 @@ class CollectionTests(IsolatedTest):
         old_row = next(line for line in old.splitlines() if b"github-repo-id" in line)
         self.assertIn(old_row, second[path])
 
+    def test_collection_short_name_full_link_and_default_badge(self):
+        repo = repository("saki4510t/UVCCamera", 123456, "library and sample to access to UVC web camera on non-rooted Android device")
+        fields = self.fields(url=repo["html_url"], category="其它", notes="keep my notes")
+        outputs, location, duplicate = collect.collection_outputs(self.gh.files(), repo, fields, lambda name: self.fail("Empty collection needs no resolver"))
+        table = collection_table(outputs[collect.COLLECTION_FILE], "其它")
+        row = collect.cells(next(line for line in table.lines if "github-repo-id:" in line))
+        self.assertFalse(duplicate)
+        self.assertEqual(location, collect.COLLECTION_FILE + "#其它")
+        self.assertEqual(row[0], "UVCCamera <!-- github-repo-id:123456 -->")
+        self.assertEqual(row[1], "[saki4510t/UVCCamera](https://github.com/saki4510t/UVCCamera)")
+        self.assertEqual(row[2], "[![Stars](https://img.shields.io/github/stars/saki4510t/UVCCamera)](https://github.com/saki4510t/UVCCamera/stargazers)")
+        self.assertEqual(row[3], repo["description"])
+        self.assertEqual(row[4], "keep my notes")
+
+    def test_legacy_open_link_rows_still_deduplicate_and_stay_unchanged(self):
+        outputs, _, _ = collect.collection_outputs(self.gh.files(), repository(), self.fields(notes="legacy notes"), lambda name: repository())
+        path = collect.COLLECTION_FILE
+        legacy = outputs[path].decode().replace("| one <!--", "| owner/one <!--").replace("[owner/one](https://github.com/owner/one)", "[打开](https://github.com/owner/one)")
+        files = self.gh.files()
+        files[path] = legacy.encode()
+        old_row = next(line for line in legacy.splitlines() if "github-repo-id:" in line)
+        self.assertIn("[打开]", old_row)
+        repeated, _, duplicate = collect.collection_outputs(files, repository(), self.fields(notes="do not overwrite"), lambda name: self.fail("Known ID needs no API request"))
+        self.assertTrue(duplicate)
+        self.assertEqual(repeated, {})
+        additions, _, _ = collect.collection_outputs(files, repository("owner/two", 102), self.fields(), lambda name: self.fail("Known ID needs no API request"))
+        self.assertIn(old_row, additions[path].decode().splitlines())
+
     def test_dedup_across_categories_and_rename(self):
         outputs, path, _ = collect.collection_outputs(self.gh.files(), repository(), self.fields(category="大模型", notes="保留旧备注"), lambda name: repository())
         write_local(self.root, outputs)
@@ -381,7 +409,7 @@ class CollectionTests(IsolatedTest):
     def test_user_collections_preserved_on_add_and_deduplicated(self):
         path = collect.COLLECTION_FILE
         files = {path: (ROOT / path).read_bytes()}
-        expected = {"大模型": [], "深度学习": [], "学习资源": [], "资源合集": [], "通用工具": [("docsifyjs/docsify", 74260508)], "网络与代理": [("clashbk/clash", 1054714122), ("KaringX/clashmi", 966153123)], "股票": [], "其它": []}
+        expected = {"大模型": [], "深度学习": [], "学习资源": [], "资源合集": [], "通用工具": [("docsifyjs/docsify", 74260508)], "网络与代理": [("clashbk/clash", 1054714122), ("KaringX/clashmi", 966153123)], "股票": [], "其它": [("saki4510t/UVCCamera", 19403028)]}
         sections = collect.inspect_sections(files[path])[1]
         for category, entries in expected.items():
             self.assertEqual(sections[category].table.entries, entries)

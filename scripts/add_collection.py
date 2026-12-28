@@ -115,7 +115,7 @@ def inspect_table(content):
         row = cells(lines[index])
         link = re.fullmatch(r"\[[^\]\r\n]*\]\((https://github\.com/[^\s)]+)\)", row[1])
         if not link:
-            raise TaskError("已有精选条目的链接列无法识别；请使用 [打开](https://github.com/所有者/仓库)。")
+            raise TaskError("已有精选条目的链接列无法识别；请使用 [所有者/仓库](https://github.com/所有者/仓库)。")
         name = parse_repo_url(link[1])
         markers = re.findall(r"<!-- github-repo-id:(\d+) -->", lines[index])
         if len(markers) > 1:
@@ -187,9 +187,10 @@ def collection_outputs(files, repo, fields, resolver):
     section = sections[category]
     table = section.table
     name, url = repo["full_name"], repo["html_url"]
+    display_name = name.rsplit("/", 1)[-1]
     description = fields["功能说明"] or repo.get("description")
-    badge = f"https://img.shields.io/github/stars/{quote(name, safe='/')}?style=flat"
-    row = f"| {markdown(name)} <!-- github-repo-id:{repo['id']} --> | [打开]({url}) | [![Stars]({badge})]({url}/stargazers) | {markdown(description)} | {markdown(fields['个人备注'])} |{table.newline}"
+    badge = f"https://img.shields.io/github/stars/{quote(name, safe='/')}"
+    row = f"| {markdown(display_name)} <!-- github-repo-id:{repo['id']} --> | [{markdown(name)}]({url}) | [![Stars]({badge})]({url}/stargazers) | {markdown(description)} | {markdown(fields['个人备注'])} |{table.newline}"
     prefix = "".join(table.lines[:table.insert_at])
     if prefix and not prefix.endswith(("\n", "\r")):
         prefix += table.newline
