@@ -53,6 +53,7 @@
 | --- | --- | --- | --- | --- |
 | HelloGitHub <!-- github-repo-id:58028038 --> | [521xueweihan/HelloGitHub](https://github.com/521xueweihan/HelloGitHub) | [![Stars](https://img.shields.io/github/stars/521xueweihan/HelloGitHub)](https://github.com/521xueweihan/HelloGitHub/stargazers) | :octocat: 分享 GitHub 上有趣、入门级的开源项目。Share interesting, entry-level open source projects on GitHub. | — |
 | awesome-public-datasets <!-- github-repo-id:26898879 --> | [awesomedata/awesome-public-datasets](https://github.com/awesomedata/awesome-public-datasets) | [![Stars](https://img.shields.io/github/stars/awesomedata/awesome-public-datasets)](https://github.com/awesomedata/awesome-public-datasets/stargazers) | A topic-centric list of HQ open datasets. | — |
+| public-apis <!-- github-repo-id:54346799 --> | [public-apis/public-apis](https://github.com/public-apis/public-apis) | [![Stars](https://img.shields.io/github/stars/public-apis/public-apis)](https://github.com/public-apis/public-apis/stargazers) | A collective list of free APIs | — |
 
 <!-- COLLECTION:bundles:END -->
 
