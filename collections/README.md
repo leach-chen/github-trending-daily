@@ -25,6 +25,7 @@
 
 | 名称 | 链接 | Stars | 功能说明 | 个人备注 |
 | --- | --- | --- | --- | --- |
+| ultralytics <!-- github-repo-id:535360445 --> | [ultralytics/ultralytics](https://github.com/ultralytics/ultralytics) | [![Stars](https://img.shields.io/github/stars/ultralytics/ultralytics)](https://github.com/ultralytics/ultralytics/stargazers) | Ultralytics YOLO27, YOLO26, YOLO11, YOLOv8 — object detection, instance segmentation, semantic segmentation, image classification, pose estimation, object tracking | — |
 
 <!-- COLLECTION:deep-learning:END -->
 
