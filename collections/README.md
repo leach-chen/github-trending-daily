@@ -36,6 +36,7 @@
 
 | 名称 | 链接 | Stars | 功能说明 | 个人备注 |
 | --- | --- | --- | --- | --- |
+| d2l-zh <!-- github-repo-id:101138315 --> | [d2l-ai/d2l-zh](https://github.com/d2l-ai/d2l-zh) | [![Stars](https://img.shields.io/github/stars/d2l-ai/d2l-zh)](https://github.com/d2l-ai/d2l-zh/stargazers) | 《动手学深度学习》：面向中文读者、能运行、可讨论。中英文版被70多个国家的500多所大学用于教学。 | — |
 
 <!-- COLLECTION:learning:END -->
 
