@@ -52,6 +52,7 @@
 | 名称 | 链接 | Stars | 功能说明 | 个人备注 |
 | --- | --- | --- | --- | --- |
 | HelloGitHub <!-- github-repo-id:58028038 --> | [521xueweihan/HelloGitHub](https://github.com/521xueweihan/HelloGitHub) | [![Stars](https://img.shields.io/github/stars/521xueweihan/HelloGitHub)](https://github.com/521xueweihan/HelloGitHub/stargazers) | :octocat: 分享 GitHub 上有趣、入门级的开源项目。Share interesting, entry-level open source projects on GitHub. | — |
+| awesome-public-datasets <!-- github-repo-id:26898879 --> | [awesomedata/awesome-public-datasets](https://github.com/awesomedata/awesome-public-datasets) | [![Stars](https://img.shields.io/github/stars/awesomedata/awesome-public-datasets)](https://github.com/awesomedata/awesome-public-datasets/stargazers) | A topic-centric list of HQ open datasets. | — |
 
 <!-- COLLECTION:bundles:END -->
 
