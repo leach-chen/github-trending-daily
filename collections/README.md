@@ -26,6 +26,7 @@
 | 名称 | 链接 | Stars | 功能说明 | 个人备注 |
 | --- | --- | --- | --- | --- |
 | ultralytics <!-- github-repo-id:535360445 --> | [ultralytics/ultralytics](https://github.com/ultralytics/ultralytics) | [![Stars](https://img.shields.io/github/stars/ultralytics/ultralytics)](https://github.com/ultralytics/ultralytics/stargazers) | Ultralytics YOLO27, YOLO26, YOLO11, YOLOv8 — object detection, instance segmentation, semantic segmentation, image classification, pose estimation, object tracking | — |
+| ncnn <!-- github-repo-id:95879426 --> | [Tencent/ncnn](https://github.com/Tencent/ncnn) | [![Stars](https://img.shields.io/github/stars/Tencent/ncnn)](https://github.com/Tencent/ncnn/stargazers) | ncnn is a high-performance neural network inference framework optimized for the mobile platform | — |
 
 <!-- COLLECTION:deep-learning:END -->
 
