@@ -15,6 +15,7 @@
 | 名称 | 链接 | Stars | 功能说明 | 个人备注 |
 | --- | --- | --- | --- | --- |
 | minimind <!-- github-repo-id:834369920 --> | [jingyaogong/minimind](https://github.com/jingyaogong/minimind) | [![Stars](https://img.shields.io/github/stars/jingyaogong/minimind)](https://github.com/jingyaogong/minimind/stargazers) | 🧠 两小时从 0 训出你的 64M 大模型。Train your own 64M LLM from scratch in 2 hours. | — |
+| llm-action <!-- github-repo-id:644235905 --> | [liguodongiot/llm-action](https://github.com/liguodongiot/llm-action) | [![Stars](https://img.shields.io/github/stars/liguodongiot/llm-action)](https://github.com/liguodongiot/llm-action/stargazers) | 本项目旨在分享大模型相关技术原理以及实战经验（大模型工程化、大模型应用落地） | — |
 
 <!-- COLLECTION:llm:END -->
 
