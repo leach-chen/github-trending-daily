@@ -18,6 +18,7 @@
 | llm-action <!-- github-repo-id:644235905 --> | [liguodongiot/llm-action](https://github.com/liguodongiot/llm-action) | [![Stars](https://img.shields.io/github/stars/liguodongiot/llm-action)](https://github.com/liguodongiot/llm-action/stargazers) | 本项目旨在分享大模型相关技术原理以及实战经验（大模型工程化、大模型应用落地） | — |
 | llm-from-zero-to-interview <!-- github-repo-id:1252270311 --> | [ChanChiChoi/llm-from-zero-to-interview](https://github.com/ChanChiChoi/llm-from-zero-to-interview) | [![Stars](https://img.shields.io/github/stars/ChanChiChoi/llm-from-zero-to-interview)](https://github.com/ChanChiChoi/llm-from-zero-to-interview/stargazers) | 打造一整套从0基础到资深llm算法工程师面试的书籍 | — |
 | LLMs-from-scratch <!-- github-repo-id:669879380 --> | [rasbt/LLMs-from-scratch](https://github.com/rasbt/LLMs-from-scratch) | [![Stars](https://img.shields.io/github/stars/rasbt/LLMs-from-scratch)](https://github.com/rasbt/LLMs-from-scratch/stargazers) | Implement a ChatGPT-like LLM in PyTorch from scratch, step by step | — |
+| llm-cookbook <!-- github-repo-id:633933122 --> | [datawhalechina/llm-cookbook](https://github.com/datawhalechina/llm-cookbook) | [![Stars](https://img.shields.io/github/stars/datawhalechina/llm-cookbook)](https://github.com/datawhalechina/llm-cookbook/stargazers) | 面向开发者的 LLM 入门教程，吴恩达大模型系列课程中文版 | — |
 
 <!-- COLLECTION:llm:END -->
 
