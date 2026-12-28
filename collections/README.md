@@ -102,6 +102,7 @@ VPN、代理客户端、网络连接与诊断工具。
 | --- | --- | --- | --- | --- |
 | UVCCamera <!-- github-repo-id:19403028 --> | [saki4510t/UVCCamera](https://github.com/saki4510t/UVCCamera) | [![Stars](https://img.shields.io/github/stars/saki4510t/UVCCamera)](https://github.com/saki4510t/UVCCamera/stargazers) | library and sample to access to UVC web camera on non-rooted Android device | — |
 | chinese-poetry <!-- github-repo-id:67186968 --> | [chinese-poetry/chinese-poetry](https://github.com/chinese-poetry/chinese-poetry) | [![Stars](https://img.shields.io/github/stars/chinese-poetry/chinese-poetry)](https://github.com/chinese-poetry/chinese-poetry/stargazers) | The most comprehensive database of Chinese poetry 🧶最全中华古诗词数据库,  唐宋两朝近一万四千古诗人,  接近5.5万首唐诗加26万宋诗.  两宋时期1564位词人，21050首词。 | — |
+| news <!-- github-repo-id:1166718262 --> | [wudengyao/news](https://github.com/wudengyao/news) | [![Stars](https://img.shields.io/github/stars/wudengyao/news)](https://github.com/wudengyao/news/stargazers) | AI自动化工作流，每天早上7点收到一份过去24小时内的科技新闻，直接推送到你手机上 | — |
 
 <!-- COLLECTION:other:END -->
 
