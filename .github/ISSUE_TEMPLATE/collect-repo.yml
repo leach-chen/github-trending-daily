@@ -1,0 +1,41 @@
+name: 收藏仓库
+description: 由你选择项目，程序补全信息并录入同一收藏文件的分类分区（需要仓库写权限）
+title: "[收藏] "
+body:
+  - type: input
+    id: repository
+    attributes:
+      label: 仓库链接
+      description: 请输入公开 GitHub 仓库首页，不要填写子页面或附带查询参数。
+      placeholder: https://github.com/docsifyjs/docsify
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: 分类
+      options:
+        - 大模型
+        - 深度学习
+        - 学习资源
+        - 资源合集
+        - 通用工具
+        - 网络与代理
+        - 股票
+        - 其它
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 功能说明
+      description: 可选，留空时采用 GitHub 仓库简介，保留原文。
+    validations:
+      required: false
+  - type: textarea
+    id: notes
+    attributes:
+      label: 个人备注
+      description: 可选，填写收藏理由、使用心得等。
+    validations:
+      required: false

@@ -1,0 +1,100 @@
+# 精选收藏
+
+[返回首页](../README.md) · [添加收藏](https://github.com/leach-chen/github-trending-daily/issues/new?template=collect-repo.yml) · [如何新增分类](../SETUP.md#add-category)
+
+所有人工精选项目统一在本文件维护，按分类分区。点击铅笔即可修改功能说明、个人备注，删除整行即可移除收藏。表单会自动补全信息并追加到所选分类，已有项目不会重复添加或覆盖备注。
+
+[大模型](#大模型) · [深度学习](#深度学习) · [学习资源](#学习资源) · [资源合集](#资源合集) · [通用工具](#通用工具) · [网络与代理](#网络与代理) · [股票](#股票) · [其它](#其它)
+
+## 大模型
+
+大语言模型、多模态模型、推理部署、微调、RAG 与 Agent 项目。
+
+<!-- COLLECTION:llm:START -->
+
+| 名称 | 链接 | Stars | 功能说明 | 个人备注 |
+| --- | --- | --- | --- | --- |
+
+<!-- COLLECTION:llm:END -->
+
+## 深度学习
+
+通用训练框架、计算机视觉、语音及相关模型训练项目。
+
+<!-- COLLECTION:deep-learning:START -->
+
+| 名称 | 链接 | Stars | 功能说明 | 个人备注 |
+| --- | --- | --- | --- | --- |
+
+<!-- COLLECTION:deep-learning:END -->
+
+## 学习资源
+
+适合跟着学习的教程、课程、书籍与学习路线。
+
+<!-- COLLECTION:learning:START -->
+
+| 名称 | 链接 | Stars | 功能说明 | 个人备注 |
+| --- | --- | --- | --- | --- |
+
+<!-- COLLECTION:learning:END -->
+
+## 资源合集
+
+别人整理的 GitHub 项目清单、Awesome 列表和开源资源导航；按主题查找项目的合集统一放在这里。
+
+<!-- COLLECTION:bundles:START -->
+
+| 名称 | 链接 | Stars | 功能说明 | 个人备注 |
+| --- | --- | --- | --- | --- |
+
+<!-- COLLECTION:bundles:END -->
+
+## 通用工具
+
+文档工具、开发工具、效率软件与系统工具。
+
+<!-- COLLECTION:tools:START -->
+
+| 名称 | 链接 | Stars | 功能说明 | 个人备注 |
+| --- | --- | --- | --- | --- |
+| docsify <!-- github-repo-id:74260508 --> | [docsifyjs/docsify](https://github.com/docsifyjs/docsify) | ![GitHub stars](https://img.shields.io/github/stars/docsifyjs/docsify) | 轻量级文档站点生成器，直接将 Markdown 文件动态渲染为网站，无需静态构建步骤 | — |
+
+<!-- COLLECTION:tools:END -->
+
+## 网络与代理
+
+VPN、代理客户端、网络连接与诊断工具。
+
+<!-- COLLECTION:network:START -->
+
+| 名称 | 链接 | Stars | 功能说明 | 个人备注 |
+| --- | --- | --- | --- | --- |
+| clash <!-- github-repo-id:1054714122 --> | [clashbk/clash](https://github.com/clashbk/clash) | ![GitHub stars](https://img.shields.io/github/stars/clashbk/clash) | Clash 客户端导航目录，汇总各平台客户端的下载链接、维护状态与教程，本身不含客户端代码 | — |
+| clashmi <!-- github-repo-id:966153123 --> | [KaringX/clashmi](https://github.com/KaringX/clashmi) | ![GitHub stars](https://img.shields.io/github/stars/KaringX/clashmi) | 基于 Flutter 的 Mihomo（Clash.Meta）图形客户端，内置核心与 zashboard 面板，支持多平台 | — |
+
+<!-- COLLECTION:network:END -->
+
+## 股票
+
+股票行情数据、金融分析、量化研究与交易相关工具。
+
+<!-- COLLECTION:stocks:START -->
+
+| 名称 | 链接 | Stars | 功能说明 | 个人备注 |
+| --- | --- | --- | --- | --- |
+
+<!-- COLLECTION:stocks:END -->
+
+## 其它
+
+暂时无法明确归类的项目，定期回顾整理。
+
+<!-- COLLECTION:other:START -->
+
+| 名称 | 链接 | Stars | 功能说明 | 个人备注 |
+| --- | --- | --- | --- | --- |
+
+<!-- COLLECTION:other:END -->
+
+Stars 由 shields.io 动态徽章提供，可能有缓存；不单独运行 Stars 刷新任务。条目中的隐藏仓库 ID 用于重命名去重，建议保留。分类标记用于程序识别分区，请保持唯一、完整且不嵌套；每个分区中仅保留一张五列表格。
