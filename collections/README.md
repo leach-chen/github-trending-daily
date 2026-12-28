@@ -94,6 +94,7 @@ VPN、代理客户端、网络连接与诊断工具。
 | 名称 | 链接 | Stars | 功能说明 | 个人备注 |
 | --- | --- | --- | --- | --- |
 | stock-analysis-team <!-- github-repo-id:1181605762 --> | [wudengyao/stock-analysis-team](https://github.com/wudengyao/stock-analysis-team) | [![Stars](https://img.shields.io/github/stars/wudengyao/stock-analysis-team)](https://github.com/wudengyao/stock-analysis-team/stargazers) | AI股神Skill，改造了“麻省理工学院”开源的多agent股神框架，我用AI扒出了他们的核心源码，总结出了5个金融分析团队、8个核心agent提示词。用扣子封装成了一个人人可用的skill技能包。我们只要输入股票代码，AI就能模拟人类金融团队的运作模式，自动分析大a数据、并将舆情情报、板块涨跌、技术面、资金流动等多维度的可视化报告，自动推送到你的电脑上。用AI帮你彻底读懂市场行情！ | — |
+| daily\_stock\_analysis <!-- github-repo-id:1131513930 --> | [ZhuLinsen/daily\_stock\_analysis](https://github.com/ZhuLinsen/daily_stock_analysis) | [![Stars](https://img.shields.io/github/stars/ZhuLinsen/daily_stock_analysis)](https://github.com/ZhuLinsen/daily_stock_analysis/stargazers) | LLM 驱动的多市场股票智能分析系统：多源行情、实时新闻、决策看板与自动推送，支持零成本定时运行。  LLM-powered multi-market stock analysis system with multi-source market data, real-time news, decision dashboard, automated notifications, and cost-free scheduled runs. | — |
 
 <!-- COLLECTION:stocks:END -->
 
