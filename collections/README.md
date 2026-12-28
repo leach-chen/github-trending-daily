@@ -95,6 +95,7 @@ VPN、代理客户端、网络连接与诊断工具。
 | 名称 | 链接 | Stars | 功能说明 | 个人备注 |
 | --- | --- | --- | --- | --- |
 | UVCCamera <!-- github-repo-id:19403028 --> | [saki4510t/UVCCamera](https://github.com/saki4510t/UVCCamera) | [![Stars](https://img.shields.io/github/stars/saki4510t/UVCCamera)](https://github.com/saki4510t/UVCCamera/stargazers) | library and sample to access to UVC web camera on non-rooted Android device | — |
+| chinese-poetry <!-- github-repo-id:67186968 --> | [chinese-poetry/chinese-poetry](https://github.com/chinese-poetry/chinese-poetry) | [![Stars](https://img.shields.io/github/stars/chinese-poetry/chinese-poetry)](https://github.com/chinese-poetry/chinese-poetry/stargazers) | The most comprehensive database of Chinese poetry 🧶最全中华古诗词数据库,  唐宋两朝近一万四千古诗人,  接近5.5万首唐诗加26万宋诗.  两宋时期1564位词人，21050首词。 | — |
 
 <!-- COLLECTION:other:END -->
 
