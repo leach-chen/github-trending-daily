@@ -15,9 +15,10 @@
 | 名称 | 链接 | Stars | 功能说明 | 个人备注 |
 | --- | --- | --- | --- | --- |
 | minimind <!-- github-repo-id:834369920 --> | [jingyaogong/minimind](https://github.com/jingyaogong/minimind) | [![Stars](https://img.shields.io/github/stars/jingyaogong/minimind)](https://github.com/jingyaogong/minimind/stargazers) | 🧠 两小时从 0 训出你的 64M 大模型。Train your own 64M LLM from scratch in 2 hours. | — |
+| LLMs-from-scratch <!-- github-repo-id:669879380 --> | [rasbt/LLMs-from-scratch](https://github.com/rasbt/LLMs-from-scratch) | [![Stars](https://img.shields.io/github/stars/rasbt/LLMs-from-scratch)](https://github.com/rasbt/LLMs-from-scratch/stargazers) | Implement a ChatGPT-like LLM in PyTorch from scratch, step by step | — |
 | llm-action <!-- github-repo-id:644235905 --> | [liguodongiot/llm-action](https://github.com/liguodongiot/llm-action) | [![Stars](https://img.shields.io/github/stars/liguodongiot/llm-action)](https://github.com/liguodongiot/llm-action/stargazers) | 本项目旨在分享大模型相关技术原理以及实战经验（大模型工程化、大模型应用落地） | — |
 | llm-from-zero-to-interview <!-- github-repo-id:1252270311 --> | [ChanChiChoi/llm-from-zero-to-interview](https://github.com/ChanChiChoi/llm-from-zero-to-interview) | [![Stars](https://img.shields.io/github/stars/ChanChiChoi/llm-from-zero-to-interview)](https://github.com/ChanChiChoi/llm-from-zero-to-interview/stargazers) | 打造一整套从0基础到资深llm算法工程师面试的书籍 | — |
-| LLMs-from-scratch <!-- github-repo-id:669879380 --> | [rasbt/LLMs-from-scratch](https://github.com/rasbt/LLMs-from-scratch) | [![Stars](https://img.shields.io/github/stars/rasbt/LLMs-from-scratch)](https://github.com/rasbt/LLMs-from-scratch/stargazers) | Implement a ChatGPT-like LLM in PyTorch from scratch, step by step | — |
+| llm-cookbook <!-- github-repo-id:633933122 --> | [datawhalechina/llm-cookbook](https://github.com/datawhalechina/llm-cookbook) | [![Stars](https://img.shields.io/github/stars/datawhalechina/llm-cookbook)](https://github.com/datawhalechina/llm-cookbook/stargazers) | 面向开发者的 LLM 入门教程，吴恩达大模型系列课程中文版 | — |
 
 <!-- COLLECTION:llm:END -->
 
@@ -43,7 +44,6 @@
 
 | 名称 | 链接 | Stars | 功能说明 | 个人备注 |
 | --- | --- | --- | --- | --- |
-| llm-cookbook <!-- github-repo-id:633933122 --> | [datawhalechina/llm-cookbook](https://github.com/datawhalechina/llm-cookbook) | [![Stars](https://img.shields.io/github/stars/datawhalechina/llm-cookbook)](https://github.com/datawhalechina/llm-cookbook/stargazers) | 面向开发者的 LLM 入门教程，吴恩达大模型系列课程中文版 | — |
 | awesome-DeepLearning <!-- github-repo-id:227347371 --> | [PaddlePaddle/awesome-DeepLearning](https://github.com/PaddlePaddle/awesome-DeepLearning) | [![Stars](https://img.shields.io/github/stars/PaddlePaddle/awesome-DeepLearning)](https://github.com/PaddlePaddle/awesome-DeepLearning/stargazers) | 深度学习入门课、资深课、特色课、学术案例、产业实践案例、深度学习知识百科及面试题库The course, case and knowledge of Deep Learning and AI | — |
 | d2l-zh <!-- github-repo-id:101138315 --> | [d2l-ai/d2l-zh](https://github.com/d2l-ai/d2l-zh) | [![Stars](https://img.shields.io/github/stars/d2l-ai/d2l-zh)](https://github.com/d2l-ai/d2l-zh/stargazers) | 《动手学深度学习》：面向中文读者、能运行、可讨论。中英文版被70多个国家的500多所大学用于教学。 | — |
 <!-- COLLECTION:learning:END -->
