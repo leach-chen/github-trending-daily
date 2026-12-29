@@ -10,22 +10,33 @@
 
 <!-- TRENDING:START -->
 
-### 最新热门 · 日榜
+### 热门项目 · 首页推荐 10 个
 
-更新时间：2026-12-29 08:19:10 UTC · 语言：全部编程语言 · 实际 11 个仓库
+更新时间：2026-12-29 15:42:53 UTC · 语言：全部编程语言 · 日榜共 11 个仓库
+
+与 2026-12-28 相比，新上榜 6 个，连续上榜 5 个。排名沿用官方榜单。
+
+#### [日榜](https://github.com/trending?since=daily) · 新上榜（6）
 
 | 排名 | 仓库 | 简介 | 主要语言 | 累计 Stars（抓取时） | 今日新增 Stars | 动态 Stars |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge) | Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser. | Python | 11,657 | 1,492 | [![Stars](https://img.shields.io/github/stars/0x0funky/agent-sprite-forge)](https://github.com/0x0funky/agent-sprite-forge/stargazers) |
-| 2 | [Thysrael/Horizon](https://github.com/Thysrael/Horizon) | 📡 Your personal AI news radar. Less noise, more signal. \| 用 AI 构建你专属的新闻雷达 | Python | 23,076 | 1,853 | [![Stars](https://img.shields.io/github/stars/Thysrael/Horizon)](https://github.com/Thysrael/Horizon/stargazers) |
-| 3 | [thisnick/agent-wechat](https://github.com/thisnick/agent-wechat) | Open source WeChat client alternative for desktop, CLI, API &amp; AI agents (OpenClaw) · 开源微信客户端 | Rust | 4,431 | 841 | [![Stars](https://img.shields.io/github/stars/thisnick/agent-wechat)](https://github.com/thisnick/agent-wechat/stargazers) |
-| 4 | [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon) | Autonomous Hacking Agent for Red Team | Python | 28,902 | 1,546 | [![Stars](https://img.shields.io/github/stars/BitterSecurity/Decepticon)](https://github.com/BitterSecurity/Decepticon/stargazers) |
-| 5 | [NVIDIA/warp](https://github.com/NVIDIA/warp) | A Python framework for GPU-accelerated simulation, robotics, and machine learning. | Python | 8,864 | 680 | [![Stars](https://img.shields.io/github/stars/NVIDIA/warp)](https://github.com/NVIDIA/warp/stargazers) |
-| 6 | [lusor-ai/lusor](https://github.com/lusor-ai/lusor) | Bring agents to mobile. Deploy real iPhones and Android devices in the cloud at scale. | TypeScript | 2,902 | 920 | [![Stars](https://img.shields.io/github/stars/lusor-ai/lusor)](https://github.com/lusor-ai/lusor/stargazers) |
-| 7 | [google/or-tools](https://github.com/google/or-tools) | Google's Operations Research tools: | C++ | 16,756 | 605 | [![Stars](https://img.shields.io/github/stars/google/or-tools)](https://github.com/google/or-tools/stargazers) |
-| 8 | [yushui2022/Moltskin-Browser](https://github.com/yushui2022/Moltskin-Browser) | Open-source anti-detect fingerprint browser built on patched Chromium — isolated profiles, proxies &amp; local runtime for AI agents (Claude, GPT/Codex, Antigravity &amp; MCP). | Python | 1,916 | 532 | [![Stars](https://img.shields.io/github/stars/yushui2022/Moltskin-Browser)](https://github.com/yushui2022/Moltskin-Browser/stargazers) |
-| 9 | [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) | Give your AI agent eyes to see the entire internet. Read &amp; search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees. | Python | 129,292 | 2,232 | [![Stars](https://img.shields.io/github/stars/Panniantong/Agent-Reach)](https://github.com/Panniantong/Agent-Reach/stargazers) |
-| 10 | [opendatalab/MinerU](https://github.com/opendatalab/MinerU) | Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows. | Python | 88,724 | 1,071 | [![Stars](https://img.shields.io/github/stars/opendatalab/MinerU)](https://github.com/opendatalab/MinerU/stargazers) |
+| 5 | [shinyobjectz/raea](https://github.com/shinyobjectz/raea) | Render Anything Engine: tell your AI what to make. Videos, motion graphics, 3D and games as React and TypeScript, rendered on your own GPU. Rust + Bevy, macOS, Linux and Windows. | TypeScript | 7,299 | 222 | [![Stars](https://img.shields.io/github/stars/shinyobjectz/raea)](https://github.com/shinyobjectz/raea/stargazers) |
+| 6 | [infiniflow/ragflow](https://github.com/infiniflow/ragflow) | RAGFlow is an agent-native database: a Retrieval-Augmented Generation (RAG) engine that grew into context infrastructure. | Go | 96,483 | 273 | [![Stars](https://img.shields.io/github/stars/infiniflow/ragflow)](https://github.com/infiniflow/ragflow/stargazers) |
+| 8 | [mattpocock/skills](https://github.com/mattpocock/skills) | Skills for Real Engineers. Straight from my .agents directory. | Shell | 360,367 | 1,073 | [![Stars](https://img.shields.io/github/stars/mattpocock/skills)](https://github.com/mattpocock/skills/stargazers) |
+| 9 | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships. | Rust | 132,664 | 528 | [![Stars](https://img.shields.io/github/stars/pbakaus/impeccable)](https://github.com/pbakaus/impeccable/stargazers) |
+| 10 | [HeyPuter/everything](https://github.com/HeyPuter/everything) | We're rebuilding and open-sourcing the world’s software from scratch. | JavaScript | 16,778 | 865 | [![Stars](https://img.shields.io/github/stars/HeyPuter/everything)](https://github.com/HeyPuter/everything/stargazers) |
+| 11 | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | The agent that grows with you | Python | 277,259 | 365 | [![Stars](https://img.shields.io/github/stars/NousResearch/hermes-agent)](https://github.com/NousResearch/hermes-agent/stargazers) |
+
+#### [周榜](https://github.com/trending?since=weekly) · 补充推荐（4）
+
+| 排名 | 仓库 | 简介 | 主要语言 | 累计 Stars（抓取时） | 本周新增 Stars | 动态 Stars |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2 | [NVIDIA/NOCA](https://github.com/NVIDIA/NOCA) | NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines. | Python | 14,332 | 7,304 | [![Stars](https://img.shields.io/github/stars/NVIDIA/NOCA)](https://github.com/NVIDIA/NOCA/stargazers) |
+| 3 | [kalil0321/reverse-api-engineer](https://github.com/kalil0321/reverse-api-engineer) | Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode. | Python | 15,191 | 7,825 | [![Stars](https://img.shields.io/github/stars/kalil0321/reverse-api-engineer)](https://github.com/kalil0321/reverse-api-engineer/stargazers) |
+| 5 | [hacksider/Deep-Live-Cam](https://github.com/hacksider/Deep-Live-Cam) | real time face swap and one-click video deepfake with only a single image | Python | 103,163 | 2,978 | [![Stars](https://img.shields.io/github/stars/hacksider/Deep-Live-Cam)](https://github.com/hacksider/Deep-Live-Cam/stargazers) |
+| 6 | [Leonxlnx/cinetic](https://github.com/Leonxlnx/cinetic) | Cinematic launch films and motion design from code, directed by your coding agent. | TypeScript | 15,622 | 6,968 | [![Stars](https://img.shields.io/github/stars/Leonxlnx/cinetic)](https://github.com/Leonxlnx/cinetic/stargazers) |
+
+[浏览本月历史](trending/history/2026-12.md)
 
 新增 Stars 来自 Trending 页面展示，并非本脚本计算的精确 24 小时增量；累计及新增数值按页面原样展示。
 

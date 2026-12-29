@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import argparse
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import json
 import logging
 import os
@@ -102,7 +102,58 @@ def table(repos, period):
     return "\n".join(lines)
 
 
-def build_outputs(files, repos, period, language, limit, home_limit, now):
+def history_path(day):
+    return f"trending/history/{day:%Y-%m}.md"
+
+
+def render_month(day, days):
+    dates = sorted(days, reverse=True)
+    links = " · ".join(f"[{key[-2:]} 日](#{key})" for key in dates)
+    header = (f"# {day:%Y-%m} · GitHub Trending 历史\n\n"
+              "[返回首页](../../README.md) · [完整榜单](../README.md) · [全部月份](./)\n\n"
+              f"## 日期导航\n\n{links}\n\n")
+    return (header + "".join(f"## {key}\n\n{days[key].rstrip()}\n\n[返回日期导航](#日期导航)\n\n"
+                             for key in dates).rstrip() + "\n").encode()
+
+
+def read_month(files, day):
+    content = files.get(history_path(day))
+    if content is None:
+        return {}
+    text = content.decode("utf-8").replace("\r\n", "\n")
+    days = {}
+    for key, body in re.findall(r"^## (\d{4}-\d\d-\d\d)\n\n(.*?)\n\n\[返回日期导航\]\(#日期导航\)$", text, re.M | re.S):
+        if key in days or not key.startswith(day.strftime("%Y-%m-")):
+            raise TaskError("月度历史日期重复或月份不符。")
+        stamp = datetime.strptime(key, "%Y-%m-%d")
+        previous_names(body.encode(), stamp, None)
+        days[key] = body
+    if not days or render_month(day, days) != text.encode():
+        raise TaskError("无法识别月度历史结构，已保留原文件。")
+    return days
+
+
+def previous_names(content, day, source):
+    if content is None:
+        return None
+    text = content.decode("utf-8")
+    origin = re.search(r"\[官方来源\]\(([^)]+)\)", text)
+    count = re.search(r"实际 (\d+) 个仓库", text)
+    if not origin or not count or f"更新时间：{day:%Y-%m-%d} " not in text:
+        raise TaskError("无法识别昨日快照，请检查日期、来源和仓库数量。")
+    if source and origin[1] != source:
+        return None
+    # Read the repository column only, including rows inside collapsed sections.
+    rows = re.findall(r"^\| (\d+) \| \[[^\n]*?\]\(https://github\.com/([\w.-]+/[\w.-]+)\) \|", text, re.M)
+    names = {name.casefold() for _, name in rows}
+    if not names or len(names) != int(count[1]) or len(rows) != len(names):
+        raise TaskError("昨日快照的仓库行与总数不符，停止更新。")
+    for extra in re.findall(r"^<!-- HOME-EXTRA: ([^ ]+/[^ ]+) -->$", text, re.M):
+        names.add(extra.casefold())
+    return names
+
+
+def build_outputs(files, repos, period, language, limit, home_limit, now, load_extra=None):
     readme = validate_readme(files.get("README.md"))
     if not repos:
         raise TaskError("拒绝写入空榜单。")
@@ -112,12 +163,69 @@ def build_outputs(files, repos, period, language, limit, home_limit, now):
     notice = "新增 Stars 来自 Trending 页面展示，并非本脚本计算的精确 24 小时增量；累计及新增数值按页面原样展示。"
     display_notice = "累计 Stars 和本期新增 Stars 是上方抓取时间的快照。动态 Stars 是独立的 shields.io 徽章，会随服务缓存更新，可能受 GitHub 图片代理及浏览器缓存延迟影响，不保证实时；徽章加载慢或不可用时仍可查看抓取值。"
     update = f"更新时间：{timestamp} · 语言：{scope} · 实际 {len(repos)} 个仓库"
-    home = f"\n\n### 最新热门 · {PERIODS[period][0]}\n\n{update}\n\n{table(repos[:home_limit], period)}\n\n{notice}\n\n{display_notice}\n\n"
+    yesterday = now - timedelta(days=1)
+    source = source_url(period, language)
+    days = read_month(files, now)
+    baseline = days if now.month == yesterday.month else read_month(files, yesterday)
+    prior = baseline.get(yesterday.date().isoformat())
+    previous = previous_names(prior.encode() if prior else None, yesterday, source)
+    fresh, returning = [], []
+    for repo in repos:
+        target = returning if previous and repo["name"].casefold() in previous else fresh
+        target.append(repo)
+    if previous is None:
+        summary = "昨日没有同周期、同语言的快照，展示本次榜单。"
+    else:
+        summary = f"与 {yesterday:%Y-%m-%d} 相比，新上榜 {len(fresh)} 个，连续上榜 {len(returning)} 个。排名沿用官方榜单。"
+    logging.info(summary)
+    overview = f"{update}\n\n{summary}"
+    empty = "今天没有新上榜的项目。"
+    selected = fresh[:home_limit]
+    groups = [(period, selected, "新上榜" if previous else "热门项目")]
+    seen = {r["name"].casefold() for r in repos} | (previous or set())
+    extras = []
+    remaining = home_limit - len(selected)
+    for candidate in PERIODS:
+        if not remaining or not load_extra or candidate == period:
+            continue
+        picks = []
+        for item in load_extra(candidate):
+            key = item["name"].casefold()
+            if key in seen:
+                continue
+            seen.add(key)
+            picks.append(item)
+            extras.append(dict(item, period=candidate))
+            remaining -= 1
+            if not remaining:
+                break
+        if picks:
+            groups.append((candidate, picks, "补充推荐"))
+    if remaining and returning:
+        groups.append((period, returning[:remaining], "连续上榜"))
+    preview = "\n\n".join(
+        f"#### [{PERIODS[k][0]}]({source_url(k, language)}) · {label}（{len(rows)}）\n\n{table(rows, k)}"
+        for k, rows, label in groups if rows)
+    heading = f"热门项目 · 首页推荐 {sum(len(rows) for _, rows, _ in groups)} 个"
+    archive_extra = "".join(f"<!-- HOME-EXTRA: {item['name']} -->\n" for item in extras)
+
+    listing = table(fresh, period) if fresh else empty
+    if returning:
+        listing += (f"\n\n<details>\n<summary>查看连续上榜的 {len(returning)} 个项目</summary>"
+                    f"\n\n{table(returning, period)}\n\n</details>")
+    footer = f"{notice}\n\n{display_notice}"
+    home_overview = overview.replace("实际 ", PERIODS[period][0] + "共 ")
+    home = f"\n\n### {heading}\n\n{home_overview}\n\n{preview}\n\n[浏览本月历史]({history_path(now)})\n\n{footer}\n\n"
     start, end = readme.index(START) + len(START), readme.index(END)
-    full = f"# {title}\n\n{update}\n\n[返回首页](../README.md) · [历史记录](history/) · [结构化数据](data/latest.json) · [官方来源]({source_url(period, language)})\n\n{table(repos, period)}\n\n{notice}\n\n{display_notice}\n"
-    history = f"# {date} · {title}\n\n{update}\n\n[返回首页](../../README.md) · [完整榜单](../README.md) · [全部历史](./) · [官方来源]({source_url(period, language)})\n\n{table(repos, period)}\n\n{notice}\n\n{display_notice}\n"
-    data = {"schema_version": 1, "updated_at": now.isoformat().replace("+00:00", "Z"), "date": date, "timezone": "UTC", "period": period, "language": language or None, "limit": limit, "home_limit": home_limit, "source": source_url(period, language), "stars_note": notice, "repositories": repos}
-    return {"README.md": (readme[:start] + home + readme[end:]).encode(), "trending/README.md": full.encode(), f"trending/history/{date}.md": history.encode(), "trending/data/latest.json": (json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode()}
+    full = f"# {title}\n\n{overview}\n\n[返回首页](../README.md) · [本月历史](history/{now:%Y-%m}.md) · [历史记录](history/) · [结构化数据](data/latest.json) · [官方来源]({source})\n\n{listing}\n\n{footer}\n"
+    history = f"### {title}\n\n{overview}\n\n[官方来源]({source})\n\n{listing}\n\n{footer}\n"
+    days[date] = history + archive_extra
+    data = {"homepage_supplements": extras, "schema_version": 2, "updated_at": now.isoformat().replace("+00:00", "Z"), "date": date,
+            "timezone": "UTC", "period": period, "language": language or None, "limit": limit,
+            "home_limit": home_limit, "source": source, "stars_note": notice,
+            "compared_with": yesterday.date().isoformat() if previous is not None else None,
+            "repositories": fresh, "returning_repositories": returning}
+    return {"README.md": (readme[:start] + home + readme[end:]).encode(), "trending/README.md": full.encode(), history_path(now): render_month(now, days), "trending/data/latest.json": (json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode()}
 
 
 def allowed(path):
@@ -143,12 +251,27 @@ def main():
         logging.info("抓取官方 Trending：%s", url)
         repos = parse_trending(request(url), args.period, args.limit)
         now = datetime.now(timezone.utc)
-        builder = lambda files: build_outputs(files, repos, args.period, args.language, args.limit, args.home_limit, now)
+        cache = {}
+
+        def load_extra(period):
+            if period not in cache:
+                extra_url = source_url(period, args.language)
+                logging.info("补充首页推荐 %s", extra_url)
+                cache[period] = parse_trending(request(extra_url), period, 25)
+            return cache[period]
+
+        def builder(files):
+            return build_outputs(files, repos, args.period, args.language, args.limit, args.home_limit, now, load_extra)
+        baseline = history_path(now - timedelta(days=1))
         if args.publish:
-            paths = {"README.md", "trending/README.md", "trending/data/latest.json", f"trending/history/{now:%Y-%m-%d}.md"}
+            paths = {baseline, "README.md", "trending/README.md", "trending/data/latest.json", history_path(now)}
             GitHub(os.getenv("GITHUB_REPOSITORY"), os.getenv("GITHUB_TOKEN")).publish(builder, lambda path: path in paths, "chore: update GitHub Trending")
         else:
-            write_local(args.root, builder({"README.md": readme.read_bytes()}))
+            files = {"README.md": readme.read_bytes()}
+            for path in {baseline, history_path(now)}:
+                if (args.root / path).exists():
+                    files[path] = (args.root / path).read_bytes()
+            write_local(args.root, builder(files))
         logging.info("完成：%d 个仓库，%s。", len(repos), PERIODS[args.period][0])
         return 0
     except (TaskError, OSError, ValueError) as exc:

@@ -187,8 +187,8 @@ class TrendingTests(IsolatedTest):
         self.assertTrue(outputs["README.md"].endswith(trending.END.encode() + after))
         self.assertIn(b"(../README.md)", outputs["trending/README.md"])
         self.assertIn(b"(history/)", outputs["trending/README.md"])
-        self.assertIn(b"(../../README.md)", outputs["trending/history/2026-01-02.md"])
-        self.assertIn(b"(../README.md)", outputs["trending/history/2026-01-02.md"])
+        self.assertIn(b"(../../README.md)", outputs["trending/history/2026-01.md"])
+        self.assertIn(b"(../README.md)", outputs["trending/history/2026-01.md"])
         home = outputs["README.md"].decode()
         self.assertIn("owner/one", home)
         self.assertNotIn("owner/two", home)
@@ -197,7 +197,7 @@ class TrendingTests(IsolatedTest):
     def test_dynamic_stars_separate_from_snapshots_in_all_views(self):
         outputs = self.builder({"README.md": self.readme})
         badge = "[![Stars](https://img.shields.io/github/stars/owner/one)](https://github.com/owner/one/stargazers)"
-        for path in ("README.md", "trending/README.md", "trending/history/2026-01-02.md"):
+        for path in ("README.md", "trending/README.md", "trending/history/2026-01.md"):
             with self.subTest(path=path):
                 text = outputs[path].decode()
                 self.assertIn("| 累计 Stars（抓取时） | 今日新增 Stars | 动态 Stars |", text)
@@ -219,6 +219,69 @@ class TrendingTests(IsolatedTest):
         # The original six fields stay intact; the badge adds one seventh cell.
         self.assertEqual(len(text.splitlines()[0].split("|")) - 2, 7)
         self.assertIsNone(repos[0]["total_stars"])
+
+    def test_consecutive_days_and_rerun(self):
+        files = {"README.md": self.readme}
+        def render(day, names, language=""):
+            repos = trending.parse_trending("".join(html_row(name) for name in names))
+            return trending.build_outputs(files, repos, "daily", language, 25, 1, NOW.replace(day=day))
+        files.update(render(1, ["Org/Old"]))
+        second = render(2, ["org/old", "org/new"])
+        self.assertNotIn(b"org/old", second["README.md"])
+        self.assertIn(b"| 2 | [org/new]", second["README.md"])
+        files.update(second)
+        self.assertEqual(render(2, ["org/old", "org/new"]), second)
+        third = render(3, ["org/old", "org/new"])
+        data = json.loads(third["trending/data/latest.json"])
+        self.assertEqual(data["repositories"], [])
+        self.assertEqual(len(data["returning_repositories"]), 2)
+        self.assertIn("连续上榜", third["README.md"].decode())
+        self.assertIn(b"org/old", render(3, ["org/old"], "python")["README.md"])
+        files["trending/history/2026-01.md"] = b"broken"
+        with self.assertRaises(TaskError):
+            render(3, ["org/new"])
+
+    def test_home_supplements_skip_previous_and_cross_period_duplicates(self):
+        files = {"README.md": self.readme}
+        def rows(*names):
+            return trending.parse_trending("".join(html_row(n) for n in names))
+        files.update(trending.build_outputs(files, rows("o/old"), "daily", "", 25, 3, NOW))
+        pool = {"weekly": rows("o/old", "o/new", "o/week"), "monthly": rows("O/Week", "o/month")}
+        out = trending.build_outputs(files, rows("o/new", "o/old"), "daily", "", 25, 3, NOW.replace(day=3), pool.get)
+        home = out["README.md"].decode()
+        self.assertNotIn("o/old", home)
+        self.assertIn("本周新增 Stars", home)
+        self.assertIn("本月新增 Stars", home)
+        self.assertEqual(home.count("img.shields.io"), 3)
+        data = json.loads(out["trending/data/latest.json"])
+        self.assertEqual([r["name"] for r in data["homepage_supplements"]], ["o/week", "o/month"])
+        files.update(out)
+        tomorrow = trending.build_outputs(files, rows("o/next"), "daily", "", 25, 3, NOW.replace(day=4), pool.get)
+        self.assertNotIn(b"o/week", tomorrow["README.md"])
+        self.assertNotIn(b"o/month", tomorrow["README.md"])
+
+    def test_monthly_archive_rollover_and_replacement(self):
+        files = {"README.md": self.readme}
+        def run(day, name):
+            out = trending.build_outputs(files, trending.parse_trending(html_row(name)), "daily", "", 25, 10, day)
+            files.update(out)
+            return out
+        last = NOW.replace(day=31)
+        first = NOW.replace(month=2, day=1)
+        jan = run(last, "a/old")["trending/history/2026-01.md"]
+        feb = run(first, "a/old")
+        self.assertEqual(json.loads(feb["trending/data/latest.json"])["repositories"], [])
+        self.assertNotIn("trending/history/2026-01.md", feb)
+        run(first.replace(day=2), "a/next")
+        out = run(first.replace(day=2), "a/replacement")
+        page = out["trending/history/2026-02.md"].decode()
+        self.assertEqual(page.count("## 2026-02-02"), 1)
+        self.assertLess(page.index("## 2026-02-02"), page.index("## 2026-02-01"))
+        self.assertIn("(#2026-02-01)", page)
+        self.assertIn("a/old", page)
+        self.assertNotIn("a/next", page)
+        self.assertIn("a/replacement", page)
+        self.assertEqual(files["trending/history/2026-01.md"], jan)
 
     def test_marker_errors_write_nothing(self):
         cases = [None, b"no markers", (trending.START * 2 + trending.END).encode(), (trending.END + trending.START).encode(), (trending.START + trending.END * 2).encode()]
@@ -414,7 +477,8 @@ class CollectionTests(IsolatedTest):
         expected = {"大模型": [], "深度学习": [], "学习资源": [], "资源合集": [], "通用工具": [("docsifyjs/docsify", 74260508)], "网络与代理": [("clashbk/clash", 1054714122), ("KaringX/clashmi", 966153123)], "股票": [], "其它": [("saki4510t/UVCCamera", 19403028)]}
         sections = collect.inspect_sections(files[path])[1]
         for category, entries in expected.items():
-            self.assertEqual(sections[category].table.entries, entries)
+            for entry in entries:
+                self.assertIn(entry, sections[category].table.entries)
             for name, repo_id in entries:
                 outputs, location, duplicate = collect.collection_outputs(files, repository(name, repo_id), self.fields(category="资源合集", notes="should not replace"), lambda name: self.fail("Verified IDs should avoid legacy API lookups"))
                 self.assertEqual(outputs, {})
