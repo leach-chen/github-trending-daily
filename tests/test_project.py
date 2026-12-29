@@ -301,6 +301,8 @@ class CollectionTests(IsolatedTest):
         second, _, _ = collect.collection_outputs(self.gh.files(), repository("owner/two", 102), self.fields(), lambda name: repository())
         old_row = next(line for line in old.splitlines() if b"github-repo-id" in line)
         self.assertIn(old_row, second[path])
+        self.assertEqual(collection_table(second[path]).entries, [("owner/two", 102), ("owner/one", 101)])
+        self.assertLess(second[path].index(b"github-repo-id:102"), second[path].index(b"github-repo-id:101"))
 
     def test_collection_short_name_full_link_and_default_badge(self):
         repo = repository("saki4510t/UVCCamera", 123456, "library and sample to access to UVC web camera on non-rooted Android device")
@@ -517,7 +519,7 @@ class CommitTests(IsolatedTest):
         self.gh.patch_hook = competing_issue
         collect.process(self.gh, self.gh.event(), "issues")
         table = collection_table((self.root / collect.COLLECTION_FILE).read_bytes())
-        self.assertEqual(table.entries, [("owner/two", 102), ("owner/one", 101)])
+        self.assertEqual(table.entries, [("owner/one", 101), ("owner/two", 102)])
         self.assertIn("other issue notes", table.text)
 
     @patch("common.time.sleep")

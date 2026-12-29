@@ -125,7 +125,8 @@ def inspect_table(content):
     # A second table or dangling table row is ambiguous: never guess or overwrite it.
     if any(line.lstrip().startswith("|") for line in lines[index:]):
         raise TaskError("精选文件存在额外表格或被空行拆开的条目，无法安全追加。")
-    return CollectionTable(text, lines, index, "\r\n" if "\r\n" in text else "\n", entries)
+    # New collections belong immediately below the header and separator.
+    return CollectionTable(text, lines, start + 2, "\r\n" if "\r\n" in text else "\n", entries)
 
 
 @dataclass
