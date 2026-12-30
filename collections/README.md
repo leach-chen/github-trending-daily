@@ -89,6 +89,8 @@ VPN、代理客户端、网络连接与诊断工具。
 | GitHub520 <!-- github-repo-id:263556058 --> | [521xueweihan/GitHub520](https://github.com/521xueweihan/GitHub520) | [![Stars](https://img.shields.io/github/stars/521xueweihan/GitHub520)](https://github.com/521xueweihan/GitHub520/stargazers) | :kissing\_heart: 让你“爱”上 GitHub，解决访问时图裂、加载慢的问题。（无需安装） | — |
 | clash <!-- github-repo-id:1054714122 --> | [clashbk/clash](https://github.com/clashbk/clash) | ![GitHub stars](https://img.shields.io/github/stars/clashbk/clash) | Clash 客户端导航目录，汇总各平台客户端的下载链接、维护状态与教程，本身不含客户端代码 | — |
 | clashmi <!-- github-repo-id:966153123 --> | [KaringX/clashmi](https://github.com/KaringX/clashmi) | ![GitHub stars](https://img.shields.io/github/stars/KaringX/clashmi) | 基于 Flutter 的 Mihomo（Clash.Meta）图形客户端，内置核心与 zashboard 面板，支持多平台 | — |
+| 闪电 | [https://shandianpro.com/](https://shandianpro.com/) | — | — | — |
+| 树洞 | [https://hello-shudong.com/](https://hello-shudong.com/) | — | — | — |
 
 
 <!-- COLLECTION:network:END -->
