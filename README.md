@@ -12,24 +12,29 @@
 
 ### 热门项目 · 首页推荐 10 个
 
-更新时间：2026-12-30 07:54:29 UTC · 语言：全部编程语言 · 日榜共 11 个仓库
+更新时间：2026-12-31 07:56:54 UTC · 语言：全部编程语言 · 日榜共 16 个仓库
 
-与 2026-12-29 相比，新上榜 0 个，连续上榜 11 个。排名沿用官方榜单。
+与 2026-12-30 相比，新上榜 8 个，连续上榜 8 个。排名沿用官方榜单。
 
-#### [周榜](https://github.com/trending?since=weekly) · 补充推荐（10）
+#### [日榜](https://github.com/trending?since=daily) · 新上榜（8）
+
+| 排名 | 仓库 | 简介 | 主要语言 | 累计 Stars（抓取时） | 今日新增 Stars | 动态 Stars |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | [cursor/plugins](https://github.com/cursor/plugins) | Cursor plugin specification and official plugins | TypeScript | 33,366 | 2,574 | [![Stars](https://img.shields.io/github/stars/cursor/plugins)](https://github.com/cursor/plugins/stargazers) |
+| 4 | [OpenBMB/VoxCPM](https://github.com/OpenBMB/VoxCPM) | VoxCPM2: Tokenizer-Free TTS for Multilingual Speech Generation, Creative Voice Design, and True-to-Life Cloning | Python | 46,967 | 495 | [![Stars](https://img.shields.io/github/stars/OpenBMB/VoxCPM)](https://github.com/OpenBMB/VoxCPM/stargazers) |
+| 9 | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | Marketing skills for Claude Code and AI agents. CRO, copywriting, SEO, analytics, and growth engineering. | JavaScript | 70,181 | 313 | [![Stars](https://img.shields.io/github/stars/coreyhaines31/marketingskills)](https://github.com/coreyhaines31/marketingskills/stargazers) |
+| 11 | [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) | Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else. | TypeScript | 226,723 | 515 | [![Stars](https://img.shields.io/github/stars/firecrawl/firecrawl)](https://github.com/firecrawl/firecrawl/stargazers) |
+| 12 | [obra/superpowers](https://github.com/obra/superpowers) | An agentic skills framework &amp; software development methodology that works. | Shell | 346,329 | 541 | [![Stars](https://img.shields.io/github/stars/obra/superpowers)](https://github.com/obra/superpowers/stargazers) |
+| 13 | [physicsdolphin/nv-uefi-unlocker](https://github.com/physicsdolphin/nv-uefi-unlocker) | UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc.) for Windows Linux Hackintosh and all EFI-bootable system (Rust): SEC2 scrubber -&gt; FWSEC/WPR2 -&gt; signed Booter -&gt; general-purpose arbitrary-PLM-attack falcgen-payload. Verified on most RTX 20 30 40 &amp; GTX 16 Series. | Rust | 6,508 | 1,170 | [![Stars](https://img.shields.io/github/stars/physicsdolphin/nv-uefi-unlocker)](https://github.com/physicsdolphin/nv-uefi-unlocker/stargazers) |
+| 14 | [yushui2022/Moltskin-Browser](https://github.com/yushui2022/Moltskin-Browser) | Open-source anti-detect fingerprint browser built on patched Chromium — isolated profiles, proxies &amp; local runtime for AI agents (Claude, GPT/Codex, Antigravity &amp; MCP). | Python | 2,991 | 520 | [![Stars](https://img.shields.io/github/stars/yushui2022/Moltskin-Browser)](https://github.com/yushui2022/Moltskin-Browser/stargazers) |
+| 16 | [togg53192-cmd/jailbreaks](https://github.com/togg53192-cmd/jailbreaks) | LIST OF ALL MY JAILBREAKS | — | 33,381 | 1,164 | [![Stars](https://img.shields.io/github/stars/togg53192-cmd/jailbreaks)](https://github.com/togg53192-cmd/jailbreaks/stargazers) |
+
+#### [周榜](https://github.com/trending?since=weekly) · 补充推荐（2）
 
 | 排名 | 仓库 | 简介 | 主要语言 | 累计 Stars（抓取时） | 本周新增 Stars | 动态 Stars |
 | --- | --- | --- | --- | --- | --- | --- |
-| 7 | [google/GNM](https://github.com/google/GNM) | An open ecosystem of parametric human models and perception stacks, starting with GNM Head. | Python | 11,493 | 3,589 | [![Stars](https://img.shields.io/github/stars/google/GNM)](https://github.com/google/GNM/stargazers) |
-| 8 | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | An AI skill that provides design intelligence for building professional UI/UX across multiple platforms. | Python | 176,069 | 8,920 | [![Stars](https://img.shields.io/github/stars/nextlevelbuilder/ui-ux-pro-max-skill)](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/stargazers) |
-| 9 | [mlflow/mlflow](https://github.com/mlflow/mlflow) | The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to debug, evaluate, monitor, and optimize production-quality AI applications while controlling costs and managing access to models and data. | Python | 30,894 | 1,505 | [![Stars](https://img.shields.io/github/stars/mlflow/mlflow)](https://github.com/mlflow/mlflow/stargazers) |
-| 10 | [fastrepl/anarlog](https://github.com/fastrepl/anarlog) | Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK &amp; native Rust/GPUI alternative to Granola. | Rust | 15,397 | 2,379 | [![Stars](https://img.shields.io/github/stars/fastrepl/anarlog)](https://github.com/fastrepl/anarlog/stargazers) |
-| 12 | [Gamer92000/echo-dot-assist](https://github.com/Gamer92000/echo-dot-assist) | Turn Amazon Echos (Echo Dot 3, Echo Dot 2, Echo 2) into local Home Assistant voice satellites. Keeps Amazon's mic processing and wake word engine, replaces Alexa with a small C daemon speaking ESPHome or Wyoming. Multiroom music via Music Assistant, Bluetooth speaker and proxy, no cloud. | C | 4,591 | 1,641 | [![Stars](https://img.shields.io/github/stars/Gamer92000/echo-dot-assist)](https://github.com/Gamer92000/echo-dot-assist/stargazers) |
-| 13 | [sergebulaev/linkedin-skills](https://github.com/sergebulaev/linkedin-skills) | Claude skills for LinkedIn. 12 Claude Code and Codex skills that write human-sounding LinkedIn posts, craft comments that get noticed, analyze your feed, and build a publishing cadence, all from your terminal. Content engineering by Creative Content Crafts. MIT. | Python | 9,474 | 2,594 | [![Stars](https://img.shields.io/github/stars/sergebulaev/linkedin-skills)](https://github.com/sergebulaev/linkedin-skills/stargazers) |
-| 14 | [HKUDS/Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | "Vibe-Trading: Your Personal Trading Agent" | Python | 44,923 | 2,686 | [![Stars](https://img.shields.io/github/stars/HKUDS/Vibe-Trading)](https://github.com/HKUDS/Vibe-Trading/stargazers) |
-| 16 | [anthropics/sandbox-runtime](https://github.com/anthropics/sandbox-runtime) | A lightweight sandboxing tool for enforcing filesystem and network restrictions on arbitrary processes at the OS level, without requiring a container. | TypeScript | 8,784 | 1,075 | [![Stars](https://img.shields.io/github/stars/anthropics/sandbox-runtime)](https://github.com/anthropics/sandbox-runtime/stargazers) |
-| 17 | [google/or-tools](https://github.com/google/or-tools) | Google's Operations Research tools: | C++ | 16,937 | 2,132 | [![Stars](https://img.shields.io/github/stars/google/or-tools)](https://github.com/google/or-tools/stargazers) |
-| 18 | [opendatalab/MinerU](https://github.com/opendatalab/MinerU) | Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows. | Python | 89,186 | 3,455 | [![Stars](https://img.shields.io/github/stars/opendatalab/MinerU)](https://github.com/opendatalab/MinerU/stargazers) |
+| 3 | [kalil0321/reverse-api-engineer](https://github.com/kalil0321/reverse-api-engineer) | Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode. | Python | 16,357 | 7,506 | [![Stars](https://img.shields.io/github/stars/kalil0321/reverse-api-engineer)](https://github.com/kalil0321/reverse-api-engineer/stargazers) |
+| 4 | [NVIDIA/NOCA](https://github.com/NVIDIA/NOCA) | NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines. | Python | 15,081 | 4,788 | [![Stars](https://img.shields.io/github/stars/NVIDIA/NOCA)](https://github.com/NVIDIA/NOCA/stargazers) |
 
 [浏览本月历史](trending/history/2026-12.md)
 
