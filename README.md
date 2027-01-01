@@ -12,31 +12,31 @@
 
 ### 热门项目 · 首页推荐 10 个
 
-更新时间：2026-12-31 07:56:54 UTC · 语言：全部编程语言 · 日榜共 16 个仓库
+更新时间：2027-01-01 08:15:22 UTC · 语言：全部编程语言 · 日榜共 11 个仓库
 
-与 2026-12-30 相比，新上榜 8 个，连续上榜 8 个。排名沿用官方榜单。
+与 2026-12-31 相比，新上榜 6 个，连续上榜 5 个。排名沿用官方榜单。
 
-#### [日榜](https://github.com/trending?since=daily) · 新上榜（8）
+#### [日榜](https://github.com/trending?since=daily) · 新上榜（6）
 
 | 排名 | 仓库 | 简介 | 主要语言 | 累计 Stars（抓取时） | 今日新增 Stars | 动态 Stars |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [cursor/plugins](https://github.com/cursor/plugins) | Cursor plugin specification and official plugins | TypeScript | 33,366 | 2,574 | [![Stars](https://img.shields.io/github/stars/cursor/plugins)](https://github.com/cursor/plugins/stargazers) |
-| 4 | [OpenBMB/VoxCPM](https://github.com/OpenBMB/VoxCPM) | VoxCPM2: Tokenizer-Free TTS for Multilingual Speech Generation, Creative Voice Design, and True-to-Life Cloning | Python | 46,967 | 495 | [![Stars](https://img.shields.io/github/stars/OpenBMB/VoxCPM)](https://github.com/OpenBMB/VoxCPM/stargazers) |
-| 9 | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | Marketing skills for Claude Code and AI agents. CRO, copywriting, SEO, analytics, and growth engineering. | JavaScript | 70,181 | 313 | [![Stars](https://img.shields.io/github/stars/coreyhaines31/marketingskills)](https://github.com/coreyhaines31/marketingskills/stargazers) |
-| 11 | [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) | Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else. | TypeScript | 226,723 | 515 | [![Stars](https://img.shields.io/github/stars/firecrawl/firecrawl)](https://github.com/firecrawl/firecrawl/stargazers) |
-| 12 | [obra/superpowers](https://github.com/obra/superpowers) | An agentic skills framework &amp; software development methodology that works. | Shell | 346,329 | 541 | [![Stars](https://img.shields.io/github/stars/obra/superpowers)](https://github.com/obra/superpowers/stargazers) |
-| 13 | [physicsdolphin/nv-uefi-unlocker](https://github.com/physicsdolphin/nv-uefi-unlocker) | UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc.) for Windows Linux Hackintosh and all EFI-bootable system (Rust): SEC2 scrubber -&gt; FWSEC/WPR2 -&gt; signed Booter -&gt; general-purpose arbitrary-PLM-attack falcgen-payload. Verified on most RTX 20 30 40 &amp; GTX 16 Series. | Rust | 6,508 | 1,170 | [![Stars](https://img.shields.io/github/stars/physicsdolphin/nv-uefi-unlocker)](https://github.com/physicsdolphin/nv-uefi-unlocker/stargazers) |
-| 14 | [yushui2022/Moltskin-Browser](https://github.com/yushui2022/Moltskin-Browser) | Open-source anti-detect fingerprint browser built on patched Chromium — isolated profiles, proxies &amp; local runtime for AI agents (Claude, GPT/Codex, Antigravity &amp; MCP). | Python | 2,991 | 520 | [![Stars](https://img.shields.io/github/stars/yushui2022/Moltskin-Browser)](https://github.com/yushui2022/Moltskin-Browser/stargazers) |
-| 16 | [togg53192-cmd/jailbreaks](https://github.com/togg53192-cmd/jailbreaks) | LIST OF ALL MY JAILBREAKS | — | 33,381 | 1,164 | [![Stars](https://img.shields.io/github/stars/togg53192-cmd/jailbreaks)](https://github.com/togg53192-cmd/jailbreaks/stargazers) |
+| 3 | [KeygraphHQ/shannon](https://github.com/KeygraphHQ/shannon) | Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production. | TypeScript | 56,128 | 207 | [![Stars](https://img.shields.io/github/stars/KeygraphHQ/shannon)](https://github.com/KeygraphHQ/shannon/stargazers) |
+| 5 | [soxoj/maigret](https://github.com/soxoj/maigret) | 🕵️‍♂️ Collect a dossier on a person by username from 30K websites | Python | 43,160 | 152 | [![Stars](https://img.shields.io/github/stars/soxoj/maigret)](https://github.com/soxoj/maigret/stargazers) |
+| 7 | [shinyobjectz/raea](https://github.com/shinyobjectz/raea) | Render Anything Engine: tell your AI what to make. Videos, motion graphics, 3D and games in TypeScript, with Solid and Three.js, rendered on your own GPU. macOS, Linux and Windows. | TypeScript | 9,905 | 318 | [![Stars](https://img.shields.io/github/stars/shinyobjectz/raea)](https://github.com/shinyobjectz/raea/stargazers) |
+| 8 | [hatchet-dev/hatchet](https://github.com/hatchet-dev/hatchet) | 🪓 An orchestration engine for background tasks, AI agents, and durable workflows | Go | 8,854 | 35 | [![Stars](https://img.shields.io/github/stars/hatchet-dev/hatchet)](https://github.com/hatchet-dev/hatchet/stargazers) |
+| 9 | [bytedance/deer-flow](https://github.com/bytedance/deer-flow) | An open-source long-horizon SuperAgent harness that researches, codes, and creates. With the help of sandboxes, memories, tools, skill, subagents and message gateway, it handles different levels of tasks that could take minutes to hours. | Python | 88,431 | 376 | [![Stars](https://img.shields.io/github/stars/bytedance/deer-flow)](https://github.com/bytedance/deer-flow/stargazers) |
+| 11 | [OpenBMB/MiniCPM-o](https://github.com/OpenBMB/MiniCPM-o) | See, listen, and speak while thinking and acting. | Python | 28,153 | 213 | [![Stars](https://img.shields.io/github/stars/OpenBMB/MiniCPM-o)](https://github.com/OpenBMB/MiniCPM-o/stargazers) |
 
-#### [周榜](https://github.com/trending?since=weekly) · 补充推荐（2）
+#### [周榜](https://github.com/trending?since=weekly) · 补充推荐（4）
 
 | 排名 | 仓库 | 简介 | 主要语言 | 累计 Stars（抓取时） | 本周新增 Stars | 动态 Stars |
 | --- | --- | --- | --- | --- | --- | --- |
-| 3 | [kalil0321/reverse-api-engineer](https://github.com/kalil0321/reverse-api-engineer) | Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode. | Python | 16,357 | 7,506 | [![Stars](https://img.shields.io/github/stars/kalil0321/reverse-api-engineer)](https://github.com/kalil0321/reverse-api-engineer/stargazers) |
-| 4 | [NVIDIA/NOCA](https://github.com/NVIDIA/NOCA) | NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines. | Python | 15,081 | 4,788 | [![Stars](https://img.shields.io/github/stars/NVIDIA/NOCA)](https://github.com/NVIDIA/NOCA/stargazers) |
+| 1 | [Thysrael/Horizon](https://github.com/Thysrael/Horizon) | 📡 Your personal AI news radar. Less noise, more signal. \| 用 AI 构建你专属的新闻雷达 | Python | 25,063 | 8,402 | [![Stars](https://img.shields.io/github/stars/Thysrael/Horizon)](https://github.com/Thysrael/Horizon/stargazers) |
+| 5 | [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) | Give your AI agent eyes to see the entire internet. Read &amp; search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees. | Python | 131,886 | 8,475 | [![Stars](https://img.shields.io/github/stars/Panniantong/Agent-Reach)](https://github.com/Panniantong/Agent-Reach/stargazers) |
+| 7 | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | An AI skill that provides design intelligence for building professional UI/UX across multiple platforms. | Python | 177,540 | 8,164 | [![Stars](https://img.shields.io/github/stars/nextlevelbuilder/ui-ux-pro-max-skill)](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/stargazers) |
+| 8 | [anhao/ai-pose-gallery-zh](https://github.com/anhao/ai-pose-gallery-zh) | Open-source AI Character Reference Workbench &amp; ComfyUI Plugin — 4-in-1 gallery with 1,000 Original Character Sheets (3-view + outfit breakdown), Pose (Depth), Costume &amp; Portrait + GPT Image, Gemini, Qwen, Doubao, PixAI &amp; ComfyUI Studio (中文 / EN / ไทย) | TypeScript | 13,825 | 2,643 | [![Stars](https://img.shields.io/github/stars/anhao/ai-pose-gallery-zh)](https://github.com/anhao/ai-pose-gallery-zh/stargazers) |
 
-[浏览本月历史](trending/history/2026-12.md)
+[浏览本月历史](trending/history/2027-01.md)
 
 新增 Stars 来自 Trending 页面展示，并非本脚本计算的精确 24 小时增量；累计及新增数值按页面原样展示。
 
