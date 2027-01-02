@@ -12,29 +12,29 @@
 
 ### 热门项目 · 首页推荐 10 个
 
-更新时间：2027-01-01 08:15:22 UTC · 语言：全部编程语言 · 日榜共 11 个仓库
+更新时间：2027-01-02 07:43:34 UTC · 语言：全部编程语言 · 日榜共 15 个仓库
 
-与 2026-12-31 相比，新上榜 6 个，连续上榜 5 个。排名沿用官方榜单。
+与 2027-01-01 相比，新上榜 8 个，连续上榜 7 个。排名沿用官方榜单。
 
-#### [日榜](https://github.com/trending?since=daily) · 新上榜（6）
+#### [日榜](https://github.com/trending?since=daily) · 新上榜（8）
 
 | 排名 | 仓库 | 简介 | 主要语言 | 累计 Stars（抓取时） | 今日新增 Stars | 动态 Stars |
 | --- | --- | --- | --- | --- | --- | --- |
-| 3 | [KeygraphHQ/shannon](https://github.com/KeygraphHQ/shannon) | Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production. | TypeScript | 56,128 | 207 | [![Stars](https://img.shields.io/github/stars/KeygraphHQ/shannon)](https://github.com/KeygraphHQ/shannon/stargazers) |
-| 5 | [soxoj/maigret](https://github.com/soxoj/maigret) | 🕵️‍♂️ Collect a dossier on a person by username from 30K websites | Python | 43,160 | 152 | [![Stars](https://img.shields.io/github/stars/soxoj/maigret)](https://github.com/soxoj/maigret/stargazers) |
-| 7 | [shinyobjectz/raea](https://github.com/shinyobjectz/raea) | Render Anything Engine: tell your AI what to make. Videos, motion graphics, 3D and games in TypeScript, with Solid and Three.js, rendered on your own GPU. macOS, Linux and Windows. | TypeScript | 9,905 | 318 | [![Stars](https://img.shields.io/github/stars/shinyobjectz/raea)](https://github.com/shinyobjectz/raea/stargazers) |
-| 8 | [hatchet-dev/hatchet](https://github.com/hatchet-dev/hatchet) | 🪓 An orchestration engine for background tasks, AI agents, and durable workflows | Go | 8,854 | 35 | [![Stars](https://img.shields.io/github/stars/hatchet-dev/hatchet)](https://github.com/hatchet-dev/hatchet/stargazers) |
-| 9 | [bytedance/deer-flow](https://github.com/bytedance/deer-flow) | An open-source long-horizon SuperAgent harness that researches, codes, and creates. With the help of sandboxes, memories, tools, skill, subagents and message gateway, it handles different levels of tasks that could take minutes to hours. | Python | 88,431 | 376 | [![Stars](https://img.shields.io/github/stars/bytedance/deer-flow)](https://github.com/bytedance/deer-flow/stargazers) |
-| 11 | [OpenBMB/MiniCPM-o](https://github.com/OpenBMB/MiniCPM-o) | See, listen, and speak while thinking and acting. | Python | 28,153 | 213 | [![Stars](https://img.shields.io/github/stars/OpenBMB/MiniCPM-o)](https://github.com/OpenBMB/MiniCPM-o/stargazers) |
+| 4 | [t8y2/motty](https://github.com/t8y2/motty) | SSH, SFTP, port forwarding, VNC/RDP, AI assistant and MCP in one native window — Go desktop app on Viva, no webview. Also runs in a browser via Docker. | Go | 7,110 | 124 | [![Stars](https://img.shields.io/github/stars/t8y2/motty)](https://github.com/t8y2/motty/stargazers) |
+| 5 | [AlexsJones/llmfit](https://github.com/AlexsJones/llmfit) | Hundreds of models &amp; providers. One command to find what runs on your hardware. | Rust | 42,586 | 45 | [![Stars](https://img.shields.io/github/stars/AlexsJones/llmfit)](https://github.com/AlexsJones/llmfit/stargazers) |
+| 9 | [google/osv-scanner](https://github.com/google/osv-scanner) | Vulnerability scanner written in Go which uses the data provided by https://osv.dev | Go | 12,747 | 144 | [![Stars](https://img.shields.io/github/stars/google/osv-scanner)](https://github.com/google/osv-scanner/stargazers) |
+| 10 | [LadybirdBrowser/ladybird](https://github.com/LadybirdBrowser/ladybird) | Truly independent web browser | Rust | 73,718 | 161 | [![Stars](https://img.shields.io/github/stars/LadybirdBrowser/ladybird)](https://github.com/LadybirdBrowser/ladybird/stargazers) |
+| 11 | [unslothai/unsloth](https://github.com/unslothai/unsloth) | Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX and more. | Python | 86,710 | 200 | [![Stars](https://img.shields.io/github/stars/unslothai/unsloth)](https://github.com/unslothai/unsloth/stargazers) |
+| 12 | [huggingface/speech-to-speech](https://github.com/huggingface/speech-to-speech) | Build voice agents with open-source models | Python | 14,899 | 195 | [![Stars](https://img.shields.io/github/stars/huggingface/speech-to-speech)](https://github.com/huggingface/speech-to-speech/stargazers) |
+| 14 | [NVIDIA/SkillEvaluator](https://github.com/NVIDIA/SkillEvaluator) | Multi-tier framework for evaluating AI agent skills and plugins with quality gates, security scanning, harness compatibility checks, semantic overlap detection, synthetic evaluation dataset generation, and live agent evaluation that measures how skills affect agent behavior. Ships reusable CI templates that bring every check to any repository. | Python | 6,070 | 177 | [![Stars](https://img.shields.io/github/stars/NVIDIA/SkillEvaluator)](https://github.com/NVIDIA/SkillEvaluator/stargazers) |
+| 15 | [DavidHDev/react-bits](https://github.com/DavidHDev/react-bits) | The largest open-source library of animated, interactive, and customizable React &amp; Next.js components for building standout web products and experiences. Built for humans and AI agents. | JavaScript | 56,964 | 397 | [![Stars](https://img.shields.io/github/stars/DavidHDev/react-bits)](https://github.com/DavidHDev/react-bits/stargazers) |
 
-#### [周榜](https://github.com/trending?since=weekly) · 补充推荐（4）
+#### [周榜](https://github.com/trending?since=weekly) · 补充推荐（2）
 
 | 排名 | 仓库 | 简介 | 主要语言 | 累计 Stars（抓取时） | 本周新增 Stars | 动态 Stars |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [Thysrael/Horizon](https://github.com/Thysrael/Horizon) | 📡 Your personal AI news radar. Less noise, more signal. \| 用 AI 构建你专属的新闻雷达 | Python | 25,063 | 8,402 | [![Stars](https://img.shields.io/github/stars/Thysrael/Horizon)](https://github.com/Thysrael/Horizon/stargazers) |
-| 5 | [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) | Give your AI agent eyes to see the entire internet. Read &amp; search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees. | Python | 131,886 | 8,475 | [![Stars](https://img.shields.io/github/stars/Panniantong/Agent-Reach)](https://github.com/Panniantong/Agent-Reach/stargazers) |
-| 7 | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | An AI skill that provides design intelligence for building professional UI/UX across multiple platforms. | Python | 177,540 | 8,164 | [![Stars](https://img.shields.io/github/stars/nextlevelbuilder/ui-ux-pro-max-skill)](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/stargazers) |
-| 8 | [anhao/ai-pose-gallery-zh](https://github.com/anhao/ai-pose-gallery-zh) | Open-source AI Character Reference Workbench &amp; ComfyUI Plugin — 4-in-1 gallery with 1,000 Original Character Sheets (3-view + outfit breakdown), Pose (Depth), Costume &amp; Portrait + GPT Image, Gemini, Qwen, Doubao, PixAI &amp; ComfyUI Studio (中文 / EN / ไทย) | TypeScript | 13,825 | 2,643 | [![Stars](https://img.shields.io/github/stars/anhao/ai-pose-gallery-zh)](https://github.com/anhao/ai-pose-gallery-zh/stargazers) |
+| 4 | [kalil0321/reverse-api-engineer](https://github.com/kalil0321/reverse-api-engineer) | Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode. | Python | 18,605 | 7,012 | [![Stars](https://img.shields.io/github/stars/kalil0321/reverse-api-engineer)](https://github.com/kalil0321/reverse-api-engineer/stargazers) |
+| 5 | [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon) | Autonomous Hacking Agent for Red Team | Python | 34,530 | 9,949 | [![Stars](https://img.shields.io/github/stars/BitterSecurity/Decepticon)](https://github.com/BitterSecurity/Decepticon/stargazers) |
 
 [浏览本月历史](trending/history/2027-01.md)
 
